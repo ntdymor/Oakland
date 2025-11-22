@@ -1,0 +1,12 @@
+using UnityEngine;
+
+public interface IGatherable
+{
+    public SupplySO supply { get; }
+    public int amount { get; }
+    public bool isBusy { get; }
+
+    public bool BeginGather();
+    public int EndGather();
+    public void AbortGather();
+}

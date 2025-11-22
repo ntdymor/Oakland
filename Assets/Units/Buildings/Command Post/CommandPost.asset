@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: bb0e9ab812039ac419ef38035e6517b7, type: 3}
+  m_Name: CommandPost
+  m_EditorClassIdentifier: Assembly-CSharp::BuildingSO
+  <displayName>k__BackingField: Command Post
+  <health>k__BackingField: 400
+  <icon>k__BackingField: {fileID: 21300000, guid: dfebbdf93f58d764ab9aa4d54edd629e, type: 3}
+  <prefab>k__BackingField: {fileID: 1589499662120937400, guid: 43943267dde60fe4a88cf5bd885c00e3, type: 3}
+  <buildTime>k__BackingField: 7
+  <cost>k__BackingField: {fileID: 11400000, guid: 0baa483bacb773d4ab67dad3352d7973, type: 2}
+  <placementMaterial>k__BackingField: {fileID: 2100000, guid: 529002ab07d8d5140b633d93244ad4d6, type: 2}

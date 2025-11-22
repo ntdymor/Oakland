@@ -1,0 +1,115 @@
+using Unity.Behavior;
+using UnityEngine;
+using UnityEngine.AI;
+using UnityEngine.Rendering.Universal;
+
+public class Worker : AbstractUnit, IBuildingBuilder
+{
+    public bool hasSupplies
+    {
+        get
+        {
+            if(graphAgent != null && graphAgent.GetVariable("SupplyAmountHeld", out BlackboardVariable<int> heldVariable))
+            {
+                return heldVariable.Value > 0;
+            }
+
+            return false;
+        }
+    }
+
+    [SerializeField] private BaseCommand cancelBuildingCommand;
+
+    protected override void Start()
+    {
+        base.Start();
+        if(graphAgent.GetVariable("GatherSuppliesEvent", out BlackboardVariable<GatherSuppliesEventChannel> eventChannelVariable))
+        {
+            eventChannelVariable.Value.Event += HandleGatherSupplies;
+        }
+    }
+
+    public void Gather(GatherableSupply supply)
+    {
+        graphAgent.SetVariableValue("Supply", supply);
+        graphAgent.SetVariableValue("TargetGameObject", supply.gameObject);
+        graphAgent.SetVariableValue("Command", UnitCommands.Gather);
+    }
+
+    public void ReturnSupplies(GameObject commandPost)
+    {
+        graphAgent.SetVariableValue("CommandPost", commandPost);
+        graphAgent.SetVariableValue("Command", UnitCommands.ReturnSupplies);
+    }
+
+    public GameObject Build(BuildingSO building, Vector3 targetLocation)
+    {
+        GameObject instance = Instantiate(building.prefab, targetLocation, Quaternion.identity);
+
+
+        if(!instance.TryGetComponent(out BaseBuilding baseBuilding))
+        {
+            Debug.LogError($"Missing BaseBuilding on Prefab for BuildingSO \"{building.name}\"! Cannot Build!");
+            return null;
+        }
+
+        graphAgent.SetVariableValue("BuildingSO", building);
+        graphAgent.SetVariableValue("TargetLocation", targetLocation);
+        graphAgent.SetVariableValue("GhostBuilding", instance);
+        graphAgent.SetVariableValue("Command", UnitCommands.BuildBuilding);
+
+        //baseBuilding.progress = new BuildingProgress(BuildingProgress.BuildingState.PLACED, Time.time, 0f);
+
+        SetCommandOverrides(new BaseCommand[] { cancelBuildingCommand });
+        Bus<UnitSelectedEvent>.Raise(new UnitSelectedEvent(this));
+
+        UpdateSuppliesWithCost(building, false, 1f);
+
+        return instance;
+    }
+
+    public void ResumeBuilding(BaseBuilding building)
+    {
+        graphAgent.SetVariableValue("TargetLocation", building.transform.position);
+        graphAgent.SetVariableValue("BuildingUnderConstruction", building);
+        graphAgent.SetVariableValue("BuildingSO", building.buildingSO);
+        graphAgent.SetVariableValue<GameObject>("GhostBuilding", null);
+        graphAgent.SetVariableValue("Command", UnitCommands.BuildBuilding);
+
+        SetCommandOverrides(new BaseCommand[] { cancelBuildingCommand });
+        Bus<UnitSelectedEvent>.Raise(new UnitSelectedEvent(this));
+    }
+
+    public void CancelBuilding()
+    {
+        if (graphAgent.GetVariable("GhostBuilding", out BlackboardVariable<GameObject> ghostVariable) && ghostVariable.Value != null)
+        {
+            Destroy(ghostVariable.Value);
+        }
+
+        if (graphAgent.GetVariable("BuildingUnderConstruction", out BlackboardVariable<BaseBuilding> buildingVariable) && buildingVariable.Value != null)
+        {
+            Destroy(buildingVariable.Value.gameObject);
+            BuildingSO buildingToRefund = buildingVariable.Value.buildingSO;
+            UpdateSuppliesWithCost(buildingToRefund, true, 0.75f);
+        }
+
+        SetCommandOverrides(null);
+        Stop();
+    }
+
+    private void HandleGatherSupplies(GameObject self, int amount, SupplySO supply)
+    {
+        Bus<SupplyEvent>.Raise(new SupplyEvent(amount, supply));
+    }
+
+    private void UpdateSuppliesWithCost(BuildingSO buildingForSupplyUpdate, bool refund, float percentage)
+    {
+        int valModifier = (refund ? 1 : -1);
+
+        Bus<SupplyEvent>.Raise(new SupplyEvent(Mathf.FloorToInt(valModifier * buildingForSupplyUpdate.cost.minerals * percentage), buildingForSupplyUpdate.cost.mineralsSO));
+        Bus<SupplyEvent>.Raise(new SupplyEvent(Mathf.FloorToInt(valModifier * buildingForSupplyUpdate.cost.gas * percentage), buildingForSupplyUpdate.cost.gasSO));
+    }
+
+
+}

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a7ec3f05991ffe6439b8ee7acae4c9c6, type: 3}
+  m_Name: Show Buildings Actions
+  m_EditorClassIdentifier: Assembly-CSharp::OverrideCommandsCommand
+  <displayName>k__BackingField: Build
+  <icon>k__BackingField: {fileID: 21300000, guid: a5df28aa58ab6264bb16fe1e21c4e327, type: 3}
+  <slot>k__BackingField: 6
+  <requiresClickToActivate>k__BackingField: 0
+  <ghostPrebab>k__BackingField: {fileID: 0}
+  <restrictions>k__BackingField: []
+  <commands>k__BackingField:
+  - {fileID: 11400000, guid: 4b934a275eb43ec46a77259e4069ddea, type: 2}
+  - {fileID: 11400000, guid: 5c55570d7e87f5b45ace1814084177c9, type: 2}

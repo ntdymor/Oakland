@@ -1,0 +1,21 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cf39ee31352766041afab6cefcc2cd9a, type: 3}
+  m_Name: Build Worker
+  m_EditorClassIdentifier: Assembly-CSharp::BuildUnitCommand
+  <displayName>k__BackingField: Build Worker
+  <icon>k__BackingField: {fileID: 21300000, guid: 6e40afd6361ffe44a87846d98dd04e7c, type: 3}
+  <slot>k__BackingField: 0
+  <requiresClickToActivate>k__BackingField: 0
+  <ghostPrebab>k__BackingField: {fileID: 0}
+  <restrictions>k__BackingField: []
+  <unit>k__BackingField: {fileID: 11400000, guid: ca679cfee4126514581d9c9a3dfb5b88, type: 2}
